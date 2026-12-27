@@ -1,56 +1,99 @@
-# Welcome to your Expo app 👋
+# Muse
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Приложение для iPhone на Expo, React Native и TypeScript.
 
-## Get started
+## Запуск
 
-1. Install dependencies
+В корне проекта выполни `npx @expo/agent-cli dev --ios`, чтобы открыть приложение в симуляторе iPhone.
 
-   ```bash
-   npm install
-   ```
+## Структура
 
-2. Start the app
+- `src/app/_layout.tsx` — корневая навигация Expo Router.
+- `src/app/(tabs)/_layout.tsx` — нижняя панель iPhone с нативными вкладками.
+- `src/app/(tabs)/index.tsx` — стартовая вкладка «Календарь» по маршруту `/`.
+- Остальные вкладки открываются по маршрутам `/ideas`, `/projects`, `/archive` и `/builder`.
+- `src/modules/auth/pages/welcome-page.tsx` — приветственный экран по маршруту `/welcome`.
+- `src/modules/auth/pages/sign-in-page.tsx` — экран входа по маршруту `/sign-in`.
+- `src/modules/auth/pages/sign-up-page.tsx` — экран регистрации по маршруту `/sign-up`.
+- `src/modules/auth/pages/verify-email-page.tsx` — экран подтверждения почты по маршруту `/verify-email`.
+- `src/modules/auth/components/auth-form-layout.tsx` — общая разметка экранов авторизации.
+- `src/modules/auth/components/welcome-preview.tsx` — декоративные карточки приветственного экрана.
+- `src/constants/theme.ts` — палитра `Colors`, градиенты `Gradients`, скругления `Radii` и типографика `Typography`.
+- `src/shared/ui` — общие компоненты интерфейса.
 
-   ```bash
-   npx expo start
-   ```
+## Текст
 
-In the output, you'll find options to open the app in a
+```tsx
+import { AppText } from '@/shared/ui';
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+export function CalendarHeader() {
+  return (
+    <>
+      <AppText variant="screenTitle">Календарь</AppText>
+      <AppText>Добавить в календарь</AppText>
+      <AppText variant="caption" color="error">Не удалось сохранить</AppText>
+    </>
+  );
+}
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Варианты текста — `largeTitle`, `screenTitle`, `sectionTitle`, `cardTitle`, `button`, `body` (по умолчанию), `input`, `secondary` и `caption`.
+Свойство `color` принимает имя из `Colors`. Компонент поддерживает свойства React Native `Text`, включая `style`, `numberOfLines` и `selectable`.
 
-### Other setup steps
+## Кнопка
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```tsx
+import { Button } from '@/shared/ui';
 
-## Learn more
+export function SaveButton({ saving, onSave }: { saving: boolean; onSave: () => void }) {
+  return (
+    <Button variant={saving ? 'loading' : 'default'} onPress={onSave}>
+      {saving ? 'Сохранение' : 'Сохранить'}
+    </Button>
+  );
+}
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+По умолчанию кнопка использует `default`. При нажатии и фокусе она автоматически меняет вид.
+Для предпросмотра можно явно передать `variant="pressed"` или `variant="focused"`.
+Вариант `selected` добавляет галочку, `error` задаёт красный фон, `black` — чёрный, `white` — белый.
+В `startIcon` можно передать иконку слева от текста.
+Свойство `disabled` и варианты `disabled` и `loading` блокируют нажатия. Текст задаётся между тегами кнопки.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Поля ввода
 
-## Join the community
+```tsx
+import { useState } from 'react';
+import { Input } from '@/shared/ui';
 
-Join our community of developers creating universal apps.
+export function TaskFields() {
+  const [query, setQuery] = useState('');
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+  return (
+    <>
+      <Input label="Название задачи" placeholder="Название" />
+      <Input variant="description" label="Описание" placeholder="Добавьте описание" />
+      <Input
+        variant="search"
+        label="Поиск"
+        placeholder="Поиск в Muse"
+        value={query}
+        onChangeText={setQuery}
+      />
+    </>
+  );
+}
+```
+
+Вариант по умолчанию — `text`. Свойство `label` необязательно.
+По умолчанию подпись расположена над полем. С `labelPosition="inside"` она остаётся внутри поля над введённым текстом.
+Вариант `password` скрывает ввод и добавляет кнопку показа пароля. Для обычного поля можно передать иконку справа через `endIcon`.
+
+```tsx
+<Input variant="password" label="Пароль" labelPosition="inside" autoComplete="current-password" />
+```
+
+Можно передать начальное значение через `defaultValue` или управлять текстом через `value` и `onChangeText`.
+Крестик в поиске очищает текст и вызывает `onChangeText('')`.
+Свойство `error` принимает текст ошибки под полем. `disabled` и `loading` блокируют ввод, а `loading` также показывает индикатор.
+Для стилей обёртки используй `containerStyle`, для самого `TextInput` — `style`.

@@ -1,65 +1,65 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
- */
-
-import '@/global.css';
-
-import { Platform } from 'react-native';
+import { Platform, type TextStyle } from 'react-native';
 
 export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-  },
-  dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-  },
+  lavender: '#A3A4CF',
+  iris: '#9092BE',
+  lavenderLight: '#C6C7E4',
+  lavenderSoft: '#EFEEF8',
+  accent: '#D5FA68',
+  plum: '#392849',
+  black: '#000000',
+  text: '#262332',
+  caption: '#716E82',
+  surface: '#FFFFFF',
+  background: '#F7F7FA',
+  divider: '#EDECF2',
+  textSecondary: '#58546B',
+  error: '#A33549',
+  outline: '#878399',
+  underlay: '#E3E3F4',
 } as const;
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
+export const Gradients = {
+  lavender: `linear-gradient(200deg, ${Colors.lavender} 7%, ${Colors.lavenderLight} 96%)`,
+} as const;
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
+export const Radii = {
+  xs: 14,
+  sm: 16,
+  md: 20,
+  lg: 24,
+  xl: 28,
+  xxl: 32,
+  pill: 99,
+} as const;
+
+// iOS automatically adjusts SF Pro's optical size between Text and Display.
+const fonts = Platform.select({
+  ios: { display: 'system-ui', text: 'system-ui' },
   web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
+    display: '"SF Pro Display", system-ui, sans-serif',
+    text: '"SF Pro Text", system-ui, sans-serif',
   },
+  default: { display: 'sans-serif', text: 'sans-serif' },
 });
 
-export const Spacing = {
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
-} as const;
+export const Typography = {
+  largeTitle: { fontFamily: fonts.display, fontSize: 32, fontWeight: '700', color: Colors.text },
+  screenTitle: { fontFamily: fonts.display, fontSize: 28, fontWeight: '600', color: Colors.text },
+  sectionTitle: { fontFamily: fonts.display, fontSize: 21, fontWeight: '600', color: Colors.text },
+  cardTitle: { fontFamily: fonts.display, fontSize: 16, fontWeight: '600', color: Colors.text },
+  button: {
+    fontFamily: fonts.text,
+    fontSize: 16,
+    lineHeight: 19,
+    fontWeight: '600',
+    color: Colors.surface,
+  },
+  body: { fontFamily: fonts.text, fontSize: 17, fontWeight: '400', color: Colors.text },
+  input: { fontFamily: fonts.text, fontSize: 15, fontWeight: '400', color: Colors.text },
+  secondary: { fontFamily: fonts.text, fontSize: 14, fontWeight: '400', color: Colors.textSecondary },
+  caption: { fontFamily: fonts.text, fontSize: 13, fontWeight: '500', color: Colors.caption },
+} as const satisfies Record<string, TextStyle>;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+export type ColorName = keyof typeof Colors;
+export type TextVariant = keyof typeof Typography;

@@ -1,43 +1,68 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
-
-# dependencies
+# Dependencies and local caches
 node_modules/
+.npm/
+.pnpm-store/
+.cache/
+.eslintcache
+*.tsbuildinfo
 
-# Expo
-.expo/
-dist/
-web-build/
-expo-env.d.ts
-
-# Native
-.kotlin/
-*.orig.*
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.template
+credentials.json
 *.jks
+*.keystore
 *.p8
 *.p12
 *.key
+*.pem
 *.mobileprovision
 
-# Metro
-.metro-health-check*
+# Editors and local agent settings
+.vscode/
+.idea/
+.serena/
+.claude/
+.codex/
+.cursor/
+*.iml
+*.swp
+*.swo
 
-# debug
+# Expo and Metro
+.expo/
+.expo-shared/
+.metro-health-check*
+expo-env.d.ts
+dist/
+web-build/
+
+# Generated native projects and build artifacts
+/ios/
+/android/
+/build/
+DerivedData/
+*.xcarchive/
+*.dSYM/
+*.ipa
+*.apk
+*.aab
+.kotlin/
+*.orig.*
+
+# Logs, diagnostics and test output
+*.log
+*.hprof
+coverage/
 npm-debug.*
 yarn-debug.*
 yarn-error.*
 
-# macOS
+# Operating system files
 .DS_Store
-*.pem
-
-# local env files
-.env*.local
-
-# typescript
-*.tsbuildinfo
-
-example
-
-# generated native folders
-/ios
-/android
+._*
+Thumbs.db
+Desktop.ini
